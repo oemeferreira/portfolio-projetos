@@ -1,381 +1,655 @@
-<!DOCTYPE HTML>
-<!--
-	Miniport by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Portfólio de Projetos de Ciência de Dados de Emerson Ferreira</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-	</head>
-	<body class="is-preload">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Emerson Ferreira — Engenheiro de Dados</title>
+	<meta name="description" content="Engenheiro de Dados na CAIXA. Pipelines em PySpark sobre Databricks e Azure no contexto de Open Finance, modelagem dimensional com dbt e projetos publicados em produção.">
+	<meta name="author" content="Emerson Ferreira">
 
-		<!-- Nav -->
-			<nav id="nav">
-				<ul class="container">
-					<li><a href="#top">Topo</a></li>
-					<li><a href="#work">Sobre mim</a></li>
-					<li><a href="#habilidades">Habilidades</a></li>
-					<li><a href="#exp">Experiências</a></li>
-					<li><a href="#portfolio">Portfolio</a></li>
-					<li><a href="#sigmoidal">Projetos Sigmoidal</a></li>
-					<li><a href="#contact">Contato</a></li>
-				</ul>
-			</nav>
+	<meta property="og:type" content="profile">
+	<meta property="og:locale" content="pt_BR">
+	<meta property="og:title" content="Emerson Ferreira — Engenheiro de Dados">
+	<meta property="og:description" content="Pipelines em PySpark sobre Databricks e Azure, modelagem dimensional com dbt e projetos publicados em produção.">
+	<meta property="og:url" content="https://oemeferreira.github.io/portfolio-projetos/">
+	<meta property="og:image" content="https://oemeferreira.github.io/portfolio-projetos/images/perfil.jpeg">
+	<meta name="twitter:card" content="summary">
 
-		<!-- Home -->
-			<article id="top" class="wrapper style1">
-				<div class="container">
-					<div class="row">
-						<div class="col-4 col-5-large col-12-medium">
-							<span class="image fit"><img src="images/perfil.jpeg" alt="" /></span>
-						</div>
-						<div class="col-8 col-7-large col-12-medium">
-							<header>
-								<h1>Olá, Eu sou <strong>Emerson</strong>.</h1>
-							</header>
-							<p>Seja muito bem-vindo (a) ao meu <strong>Portfólio de Projetos de Ciência de Dados.</strong></p>
-							<p>Nessa página, eu demonstro minhas habilidades de resolver problemas de negócio utilizando conceitos e ferramentas da Ciência de Dados, através de projetos com dados públicos.</p>
-							<p>Você vai encontrar também, minhas experiências profissionais, habilidades, ferramentas e conceitos envolvendo a Ciência de Dados.</p>
-							<p>Sinta-se à vontade para entrar em contato através dos links no final da página.</p>
-						<!--	<a href="#work" class="button large scrolly">Learn about what I do</a> -->
-						</div>
-					</div>
+	<link rel="canonical" href="https://oemeferreira.github.io/portfolio-projetos/">
+	<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%238f5405'/%3E%3Ctext%20x='16'%20y='23'%20font-family='monospace'%20font-size='18'%20font-weight='bold'%20fill='%23fff'%20text-anchor='middle'%3EEF%3C/text%3E%3C/svg%3E">
+
+	<link rel="preload" href="assets/fonts/IBMPlexSans-400.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="assets/fonts/SpaceGrotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="assets/css/estilo.css">
+
+	<script>
+		// Aplica o tema antes da primeira pintura, para não piscar.
+		try {
+			var t = localStorage.getItem('tema');
+			if (t === 'claro' || t === 'escuro') document.documentElement.dataset.tema = t;
+		} catch (e) {}
+	</script>
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- Ícones reutilizados -->
+<svg class="so-leitor" aria-hidden="true" focusable="false">
+	<symbol id="i-externo" viewBox="0 0 16 16">
+		<path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+			d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2H14v4.5M14 2 7.5 8.5"/>
+	</symbol>
+</svg>
+
+<header class="topo">
+	<div class="envelope topo__interno">
+		<a class="marca" href="#topo">emerson<span>.</span>ferreira</a>
+		<nav class="menu" aria-label="Seções da página">
+			<a href="#experiencia">Experiência</a>
+			<a href="#projetos">Projetos</a>
+			<a href="#stack">Stack</a>
+			<a href="#formacao">Formação</a>
+			<a href="#contato">Contato</a>
+		</nav>
+		<button class="tema" type="button" id="botao-tema" aria-pressed="false">
+			<span class="so-leitor">Alternar entre tema claro e escuro</span>
+			<svg class="icone-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+			</svg>
+			<svg class="icone-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<circle cx="12" cy="12" r="4"/>
+				<path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+			</svg>
+		</button>
+	</div>
+</header>
+
+<main id="conteudo">
+
+	<!-- ================= Abertura ================= -->
+	<section class="abertura" id="topo">
+		<div class="envelope">
+			<div class="abertura__grade">
+				<div>
+					<p class="rotulo entra">Brasília, DF · Remoto</p>
+					<h1 class="abertura__nome entra">Emerson Ferreira</h1>
+					<p class="abertura__cargo entra">Engenheiro de Dados</p>
+
+					<p class="abertura__texto entra">
+						Construo pipelines de dados na <strong>CAIXA</strong>, em PySpark sobre Databricks e
+						Azure, no ecossistema de <strong>Open Finance</strong>. Antes de escrever pipelines,
+						passei mais de uma década na operação bancária — crédito, cobrança e prevenção a
+						fraude. É o mesmo domínio que hoje aparece nas tabelas que modelo.
+					</p>
+
+					<ul class="fichas entra">
+						<li class="ficha">Python</li>
+						<li class="ficha">SQL</li>
+						<li class="ficha">PySpark</li>
+						<li class="ficha">Databricks</li>
+						<li class="ficha">Delta Lake</li>
+						<li class="ficha">Azure</li>
+					</ul>
 				</div>
-			</article>
 
-		<!-- sobre mim -->
-			<article id="work" class="wrapper style2">
-				<div class="container">
-					<header>
-						<h2>Sobre mim</h2>
-						<p style="text-align:left">Meu nome é Emerson Ferreira, sou formado em Marketing DIgital com pós graduação em Business Intelligence, Big Data e Analytics.</p><br>
-						<p style="text-align:left">Atualmente, trabalho na prestação de atendimento ao público, na execução de atividades bancárias, na comercialização de produtos e serviços, realização de negócios e atividades administrativas, com foco no alcance dos objetivos estatutários e estratégicos.</p><br>
-						<p style="text-align:left">Estou buscando uma oportunidade de trabalhar profissionalmente como Cientista de Dados para melhorar a tomada de decisão da empresa, através da construção de soluções usando dados.</p>
-					</header>
-				</div>
-			</article>
+				<img class="retrato entra" src="images/perfil.jpeg" width="320" height="320"
+					alt="Retrato de Emerson Ferreira">
+			</div>
 
-			<!-- Habilidades -->
-				<article id="habilidades" class="wrapper style2">
-					<div class="container">
-						<header>
-							<h2>Habilidades</h2>
-						</header>
-						<div class="row aln-center">
-							<div class="col-6 col-6-medium col-12-small">
-								<section class="box style1">
-									<span class="icon featured fa-list-alt"></span>
-									<h3>Linguagens de Programação e Banco de Dados</h3>
-									<p><ul>
-										<li style="text-align:left">Python com foco em análise de dados</li>
-										<li style="text-align:left">Pensamento Estratégico</li>
-										<li style="text-align:left">Conceitos de ETL</li>
-										<li style="text-align:left">SQL Language</li>
-									</ul></p>
-								</section>
-							</div>
-							<div class="col-6 col-6-medium col-12-small">
-								<section class="box style1">
-									<span class="icon solid featured fa-laptop-house"></span>
-									<h3>Estatística e Machine Learning</h3>
-									<p><ul>
-										<li style="text-align:left">Algoritmos de Regressão, classificação e clusterização;</li>
-										<li style="text-align:left">Técnicas de balanceamento dos dados, seleção de atributos e redução de dimensionalidade;</li>
-										<li style="text-align:left">Métricas de performance dos algoritmos (RMSE, MAE, MAPE, Confusion Matrix, Precisão, Recall, Curva ROC, AUC, Silhouette Score e R2);</li>
-										<li style="text-align:left">Pacotes de Machine Learning: Sklearn.</li>
-									</ul></p>
-								</section>
-							</div>
-							<div class="col-6 col-6-medium col-12-small">
-								<section class="box style1">
-									<span class="icon featured fa-chart-bar"></span>
-									<h3>Visualização de Dados</h3>
-									<p><ul>
-										<li style="text-align:left">Matplotlib, Seaborn e Plotly</li>
-										<li style="text-align:left">Streamlit</li>
-										<li style="text-align:left">Power BI, Tableau</li>
-									</ul></p></p>
-								</section>
-							</div>
-							<div class="col-6 col-6-medium col-12-small">
-								<section class="box style1">
-									<span class="icon featured fa-object-group"></span>
-									<h3>Engenharia de Software</h3>
-									<p><ul>
-										<li style="text-align:left">Git, Github</li>
-										<li style="text-align:left">Streamlit Cloud</li>
-										<li style="text-align:left">SQLite3 Database</li>
-									</ul></p>
-								</section>
-							</div>
-						</div>
+			<!-- Assinatura da página: a arquitetura em camadas do trabalho do dia a dia -->
+			<h2 class="so-leitor">Arquitetura em camadas com que trabalho</h2>
+			<ol class="linhagem linhagem--destaque">
+				<li class="linhagem__no">
+					<b>fontes</b>
+					<small>Sistemas heterogêneos do ecossistema Open Finance</small>
+				</li>
+				<li class="linhagem__no">
+					<b>bronze</b>
+					<small>Ingestão bruta, sem regra de negócio aplicada</small>
+				</li>
+				<li class="linhagem__no">
+					<b>silver</b>
+					<small>Padronização, tratamento e qualidade</small>
+				</li>
+				<li class="linhagem__no">
+					<b>gold</b>
+					<small>Tabelas Delta prontas para consumo analítico</small>
+				</li>
+				<li class="linhagem__no linhagem__no--saida">
+					<b>consumo</b>
+					<small>Data Science, Produto e Negócio</small>
+				</li>
+			</ol>
+		</div>
+	</section>
+
+	<!-- ================= Experiência ================= -->
+	<section class="secao" id="experiencia">
+		<div class="envelope">
+			<div class="secao__cabeca">
+				<p class="rotulo">Experiência</p>
+				<h2 class="secao__titulo">Do caixa ao pipeline, na mesma instituição</h2>
+				<p>
+					Entrei na CAIXA em 2012 atendendo no balcão. Em 2024 passei para engenharia de dados,
+					dentro da mesma casa e sobre o mesmo domínio.
+				</p>
+			</div>
+
+			<div class="trilha">
+				<article class="cargo">
+					<p class="cargo__quando"><b>dez de 2024</b> até hoje</p>
+					<div>
+						<h3 class="cargo__nome">Engenheiro de Dados Pleno</h3>
+						<p class="cargo__onde">CAIXA · Brasília, DF · Remoto</p>
+						<ul class="cargo__lista">
+							<li>Pipelines em PySpark no Databricks para ingestão, tratamento e modelagem de grandes volumes de dados financeiros, em projetos de Open Finance.</li>
+							<li>Integração de fontes heterogêneas com foco em performance, segurança e governança.</li>
+							<li>Criação e manutenção de tabelas Delta Lake nas camadas bronze, silver e gold.</li>
+							<li>Automação de ETL/ELT com foco em escalabilidade e reuso de código.</li>
+							<li>Acompanhamento e tratamento de falhas em pipeline, com foco em observabilidade e qualidade de dados.</li>
+						</ul>
+						<ul class="fichas">
+							<li class="ficha">PySpark</li>
+							<li class="ficha">SQL</li>
+							<li class="ficha">Databricks</li>
+							<li class="ficha">Delta Lake</li>
+							<li class="ficha">Azure Data Lake</li>
+							<li class="ficha">Azure DevOps</li>
+							<li class="ficha">Git</li>
+						</ul>
 					</div>
 				</article>
 
-				<!-- Experiências -->
-					<article id="exp" class="wrapper style2">
-						<div class="container">
-							<header>
-								<h2>Experiências</h2>
-								<h3 style="text-align:left">2+ anos Assintente de Varejo</h3>
-								<p style="text-align:left">Prestação de atendimento ao público PJ, execução de atividades bancárias com apoio ao Gerente de Carteira, comercialização de produtos e serviços, realização de negócios e atividades administrativas, responsabilidade pelo sigilo das informações a que tenha acesso no uso de suas atribuições, com foco no alcance dos objetivos estatutários e estratégicos.</p><br>
-								<h3 style="text-align:left">5+ anos Caixa Bancário</h3>
-								<p style="text-align:left">Realização de transações bancárias (descontar cheques, aceitar depósitos e pagamentos de empréstimo, processar retiradas etc), venda de produtos e serviços, acompanhamento do fluxo de caixa, verificação dos valores e documentos financeiros, gerenciamento de risco em cada transação e detectar transações fraudulentas para evitar perdas.</p><br>
-								<h3 style="text-align:left">3+ anos Técnico Bancário</h3>
-								<p style="text-align:left">Execução de atividades bancárias, comercialização de produtos e serviços, prestação de atendimento, realização de negócios e atividades administrativas, responsabilidade pelo sigilo das informações a que tenha acesso no uso de suas atribuições, com foco no alcance dos objetivos estatutários e estratégicos.</p><br>
-								<h3 style="text-align:left">1+ ano Auxiliar administrativo</h3>
-								<p style="text-align:left">Atendimento ao público em geral, solucionando as dúvidas e prestando as informações necessárias. Fazer a análise de documentos e efetuar a classificação e/ou registros necessários. Redigir documentos. Elaborar documentos, atas, relatórios, portarias e decisões e responsabilizar-se por seu arquivamento. Conferir e organizar dados e documentos, de acordo com instruções pré-estabelecidas. Atender telefone, receber, anotar e transmitir mensagens. Operar microcomputador. Realizar serviços de digitação em geral.</p><br>
-								<h3 style="text-align:left">1+ ano Agente de Organização Escolar</h3>
-								<p style="text-align:left">Desenvolvimento de atividades no âmbito da organização escolar, relacionadas com a execução de ações envolvendo a secretaria escolar e o atendimento a alunos e à comunidade escolar em geral, de acordo com as necessidades da unidade escolar.</p>
-							</header>
-						</div>
-					</article>
-
-		<!-- Portfolio -->
-			<article id="portfolio" class="wrapper style3">
-				<div class="container">
-					<header>
-						<h2>Projetos em Ciência de Dados</h2>
-				  </header>
-					
-					<div class="row">
-						<div class="col-6 col-6-medium col-12-small">
-							<article class="box style2">
-								<a href="https://github.com/oemeferreira/ensaio-machine-learning" class="image featured"><img src="images/machine-learning.png" alt="" /></a>
-								<h3><a href="https://github.com/oemeferreira/ensaio-machine-learning">Análise Comparativa de Algoritmos de Machine Learning</a></h3>
-								<p style="text-align:left">Neste projeto, investigamos os conceitos fundamentais de treinamento, ajuste de parâmetros e o equilíbrio entre overfitting e underfitting em diversos algoritmos de aprendizado de máquina. O foco estava em tarefas de classificação, regressão e agrupamento. Utilizamos uma abordagem experimental para examinar como esses algoritmos se comportam.</p>
-								<p style="text-align:left">O produto final do projeto foi um painel onde é demonstrado a performance desses algoritmos de aprendizado de máquina. O painel destacou como as variações nos parâmetros-chave de cada algoritmo influenciam o overfitting e underfitting, fornecendo insights valiosos sobre o ajuste fino dos modelos.</p>
-								<p style="text-align:left"><strong>As ferramentas utilizadas foram:</strong></p>
-								<ul>
-									<li style="text-align:left">Python e Scikit-learn</li>
-									<li style="text-align:left">Algoritmos de classificação: KNN, Decision Tree, Random Forest e Logistic Regression</li>
-									<li style="text-align:left">Métricas de performance: Accuracy, Precision, Recall e F1-Score</li>
-									<li style="text-align:left">Algoritmos de regressão: Linear Regression, Decision Tree Regressor, Random Forest Regressor, Polinomial Regression, Linear Regression Lasso, Linear Regression Ridge, Linear Regression Elastic Net, Polinomial Regression Lasso, Polinomial Regression Ridge e Polinomial Regression Elastic Net</li>
-									<li style="text-align:left">Métricas de performance: R2, MSE, RMSE, MAE e MAPE</li>
-									<li style="text-align:left">Algoritmos de agrupamento: K-Means e Affinity Propagation</li>
-									<li style="text-align:left">Métricas de performance: Silhouette Score</li>
-								</ul>
-							</article>
-						</div>
-						<div class="col-6 col-6-medium col-12-small">
-							<article class="box style2">
-								<a href="https://github.com/oemeferreira/Curry-Company" class="image featured"><img src="images/food.png" alt="" /></a>
-								<h3><a href="https://github.com/oemeferreira/Curry-Company">Desenvolvimento de um Painel Gerencial para Negócio com o Stremlit</a></h3>
-								<p style="text-align:left">Neste projeto, foram aplicados conceitos de programação em Python, manipulação de dados, pensamento estratégico e lógica de negócios, aliados ao uso de ferramentas de desenvolvimento web como o Streamlit e o Github. O objetivo foi desenvolver um painel gerencial que apresentasse as principais métricas de uma empresa de marketplace de entrega de comida na Índia.</p>
-								<p style="text-align:left">O produto final do projeto consistiu em um painel hospedado em um ambiente de nuvem, acessível por meio de um link web. Essa solução pode ser acessada por qualquer dispositivo conectado à internet, proporcionando uma visão consolidada e intuitiva das métricas essenciais para a gestão eficiente do negócio.</p>
-								<p style="text-align:left"><strong>As ferramentas utilizadas foram:</strong></p>
-								<ul>
-									<li style="text-align:left">Python</li>
-									<li style="text-align:left">Jupyter Lab</li>
-									<li style="text-align:left">Terminal</li>
-									<li style="text-align:left">Streamlit</li>
-									<li style="text-align:left">Streamlit Cloud</li>
-									<li style="text-align:left">Github</li>
-								</ul>
-							</article>
-						</div>
-						<div class="col-6 col-6-medium col-12-small">
-							<article class="box style2">
-								<a href="https://github.com/oemeferreira/previsao-inadimplencia/tree/main" class="image featured"><img src="images/inad.png" alt="" /></a>
-								<h3><a href="https://github.com/oemeferreira/previsao-inadimplencia/tree/main">Utilizando Machine Learning para Previsão de Inadimplência Empresarial</a></h3>
-								<p style="text-align:left">Este projeto, enfrentou o desafio das pequenas empresas brasileiras endividadas durante a pandemia. Utilizando dados do Banco Central, empregou-se o modelo XGBoost para prever a inadimplência</p>
-								<p style="text-align:left">O Notebook Python resultante no GitHub fornece uma solução prática, permitindo instituições financeiras personalizar estratégias de crédito com base na probabilidade de inadimplência, contribuindo para uma gestão mais eficiente e informada.</p>
-								<p style="text-align:left"><strong>As ferramentas utilizadas foram:</strong></p>
-								<ul>
-									<li style="text-align:left">Python, Pandas, Numpy e Sweetviz</li>
-									<li style="text-align:left">Anaconda e Jupyter Notebook</li>
-									<li style="text-align:left">Mapas interativos com Seaborn</li>
-									<li style="text-align:left">Machine Learn com ScikitLearn</li>
-									<li style="text-align:left">Github</li>
-								</ul>
-
-							</article>
-						</div>
-					</div>
-		<!-- sigmoidal -->
-			<article id="sigmoidal" class="wrapper style2">
-				<div class="container">
-					<header>
-						<h2>Portfolio de Projetos - Data Science na Pratica Sigmoidal</h2>
-					</header>
-						<p><img alt="" src="https://escola.sigmoidal.ai/wp-content/uploads/2023/01/Screenshot-2023-01-09-at-06.07.31.png" style="height:75px; width:300px" /></p>
-						<p style="text-align: left;">Neste espaço, apresento minhas habilidades de resolução de problemas de negócio utilizando conceitos e ferramentas da Ciência de Dados.</p>
-						<p style="text-align: left;">Para isso, realizo projetos com dados públicos, aplicando técnicas de coleta, limpeza, exploração e análise de dados, bem como algoritmos de aprendizado de máquina.</p>
-						<p style="text-align: left;">A <strong>Ciência de Dados e o machine learning</strong> são áreas em constante crescimento e evolução, e estar sempre atualizado é fundamental para poder extrair insights valiosos e tomar decisões baseadas em dados.</p>
-						<p style="text-align: left;">Por isso, <strong>estou sempre buscando aprender e aperfeiçoar minhas habilidades</strong> nestes campos, seja através de cursos online, participações em comunidades e troca de experiências com colegas.</p>
-						<p style="text-align: left;">Agora você poderá conferir alguns dos <strong>projetos que realizei, onde apliquei os conhecimentos adquiridos</strong> em Ciência de Dados e machine learning para resolver problemas de negócio de diferentes áreas.</p>
-				</div>
-					<div class="row">
-						<div class="col-6 col-6-medium col-12-small">
-							<article class="box style2">
-								<ol style="text-align: left;">
-									<li><a href="https://github.com/oemeferreira/sigmoidal-projetos/blob/main/Analise-de-Dados-Pandas/Analisando_os_Dados_do_Airbnb.ipynb">Análise de Dados do Airbnb de Lisboa</a></li>
-								</ol>
-								
-								<ul style="text-align: left;">
-									<li>Neste relatório, faremos uma <strong>Análise de Dados</strong> da cidade de <strong>Lisboa, Portugal,</strong> buscando obter insights valiosos a partir dos dados brutos. Veremos o que eles podem nos revelar sobre a cidade e suas características únicas.</li>
-									<li>Neste projeto foram utilizadas as bibliotecas: <em>Pandas</em>, <em>Matplotlib</em> e <em>Seaborn</em>.</li>
-								</ul>
-								<ol style="text-align: left;" start="2">
-									<li><a href="https://github.com/oemeferreira/sigmoidal-projetos/blob/main/VIsualizacao%20de%20Dados/Panorama_do_COVID_19_no_Brasil.ipynb">Panorama do Covid-19 no Brasil</a></li>
-								</ol>
-								
-								<ul style="text-align: left;">
-									<li>Projeto onde foi feito uma <strong>Análise de Dados</strong> para verificar o panorama do Covid-19 no Brasil utilizando dados públicos da <em>Our World in Data</em>, onde pudemos chegar a algumas conclusões.</li>
-									<li>Neste notebook foram utilizadas as bibliotecas: <em>Pandas</em>, <em>Matplotlib</em>, <em>Seaborn</em> e <em>Numpy</em>.</li>
-								</ul>
-								<ol style="text-align: left;" start="3">
-									<li><a href="https://github.com/oemeferreira/sigmoidal-projetos/blob/main/Introducao-Machine-Learning/Deteccao_de_Fraude_em_Cartoes_de_Credito.ipynb">Detecção de Fraudes em Cartãoo de Crédito</a></li>
-								</ol>
-								
-								<ul style="text-align: left;">
-									<li>Neste projeto, iremos abordar o problema das fraudes em cartões de crédito, utilizando algoritmos de <em>Machine Learning</em> visando inibir ou evitar transações fraudulentas.</li>
-									<li>Foram utilizadas as bibliotecas: <em>Pandas</em>, <em>Matplotlib</em>, <em>Seaborn</em>, <em>Numpy</em> e principalmente <em>Scikit-Learn</em>.</li>
-								</ul>
-							</article>
-						</div>
-					
-						<div class="col-6 col-6-medium col-12-small">
-							<article class="box style2">
-								<ol style="text-align: left;" start="4">
-									<li><a href="https://github.com/oemeferreira/sigmoidal-projetos/blob/main/Machine-Learning-Avancado/Churn_Prediction_para_empresa_Hyperconnect_Telecom.ipynb">Churn Prediction para uma empresa de telecomunicações</a></li>
-								</ol>								
-								<ul style="text-align: left;">
-									<li>Neste projeto, iremos abordar o problema cancelamentos de planos, utilizando algoritmos de Machine Learning visando reduzir a quantidade de cancelamentos.</li>
-									<li>Foram utilizadas as bibliotecas: Pandas, Matplotlib, Seaborn, Numpy e principalmente Scikit-Learn.</li>
-								</ul>
-								<ol style="text-align: left;" start="5">
-									<li><a href="https://github.com/oemeferreira/sigmoidal-projetos/blob/main/AutoML-Regressao/Previsao_custo_seguro_vida_com_PyCaret.ipynb">Previsão de custo de Seguro de Vida</a></li>
-								</ol>
-								
-								<ul style="text-align: left;">
-									<li>Neste projeto, iremos abordar o problema de previsão de valor de um seguro de vida, utilizando algoritmos de Machine Learning visando raumentar o faturamento da empresa, cobrando o valor correto pelo seguro do cliente.</li>
-									<li>Foram utilizadas as bibliotecas: Pandas, Matplotlib, Seaborn, Numpy e PyCaret</li>
-								</ul>
-								<ol style="text-align: left;" start="6">
-									<li><a href="https://github.com/oemeferreira/sigmoidal-projetos/blob/main/AutoML-Classificacao/Classifica%C3%A7%C3%A3o_de_risco_gestacional_com_PyCaret.ipynb">Classificação de risco gestacional utilizando PyCaret</a></li>
-								</ol>
-								
-								<ul style="text-align: left;">
-									<li>Este projeto tem como objetivo classificar a saúde gestacional para prevenir a mortalidade infantil e materna, utilizando a bilbioteca <code>PyCaret</code>.</li>
-									<li>Foram utilizadas as bibliotecas: Pandas, Matplotlib, Seaborn, Numpy e PyCaret</li>
-								</ul>
-							</article>
-						</div>
-					</div>
-			</article>
-		<!---				<div class="col-6 col-6-medium col-12-small">
-							<article class="box style2">
-								<a href="#" class="image featured"><img src="images/pic03.jpg" alt="" /></a>
-								<h3><a href="#">Lorem ipsum</a></h3>
-								<p>Ornare nulla proin odio consequat.</p>
-							</article>
-						</div>
-						<div class="col-6 col-6-medium col-12-small">
-							<article class="box style2">
-								<a href="#" class="image featured"><img src="images/pic04.jpg" alt="" /></a>
-								<h3><a href="#">Tempus dolore</a></h3>
-								<p>Ornare nulla proin odio consequat.</p>
-							</article>
-						</div>
-						<div class="col-6 col-6-medium col-12-small">
-							<article class="box style2">
-								<a href="#" class="image featured"><img src="images/pic05.jpg" alt="" /></a>
-								<h3><a href="#">Feugiat aliquam</a></h3>
-								<p>Ornare nulla proin odio consequat.</p>
-							</article>
-						</div>
-						<div class="col-6 col-6-medium col-12-small">
-							<article class="box style2">
-								<a href="#" class="image featured"><img src="images/pic06.jpg" alt="" /></a>
-								<h3><a href="#">Sed amet ornare</a></h3>
-								<p>Ornare nulla proin odio consequat.</p>
-							</article>
-						</div> --->
-					</div>
-					<footer>
-						<!--- <a href="#contact" class="button large scrolly">Get in touch with me</a> --->
-					</footer>
-				</div>
-			</article>
-
-		<!-- Contact --->
-			<article id="contact" class="wrapper style4">
-				<div class="container medium">
-				<!---	<header>
-						<h2>Contato</h2>
-					</header>
-					<div class="row">
-						<div class="col-12">
-							 <form method="post" action="#">
-								<div class="row">
-									<div class="col-6 col-12-small">
-										<input type="text" name="name" id="name" placeholder="Name" />
-									</div>
-									<div class="col-6 col-12-small">
-										<input type="text" name="email" id="email" placeholder="Email" />
-									</div>
-									<div class="col-12">
-										<input type="text" name="subject" id="subject" placeholder="Subject" />
-									</div>
-									<div class="col-12">
-										<textarea name="message" id="message" placeholder="Message"></textarea>
-									</div>
-									<div class="col-12">
-										<ul class="actions">
-											<li><input type="submit" value="Send Message" /></li>
-											<li><input type="reset" value="Clear Form" class="alt" /></li>
-										</ul>
-									</div>
-								</div>
-							</form>
-						</div> --->
-						<div class="col-12">
-							<hr />
-							<h3>Sinta-se à vontade para entrar em contato:</h3>
-							<p>Email: emersonfab06@gmail.com</p>
-							<ul class="social">
-								<li><a href="https://www.linkedin.com/in/oemeferreira/" class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
-								<li><a href="https://github.com/oemeferreira" class="icon brands fa-github"><span class="label">Github</span></a></li>
-								<!--
-								<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-								<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-								<li><a href="#" class="icon brands fa-dribbble"><span class="label">Dribbble</span></a></li>
-								<li><a href="#" class="icon solid fa-rss"><span>RSS</span></a></li>
-								<li><a href="#" class="icon brands fa-tumblr"><span class="label">Tumblr</span></a></li>
-								<li><a href="#" class="icon brands fa-google-plus"><span class="label">Google+</span></a></li>
-								<li><a href="#" class="icon brands fa-instagram"><span>Instagram</span></a></li>
-								<li><a href="#" class="icon brands fa-foursquare"><span>Foursquare</span></a></li>
-								<li><a href="#" class="icon brands fa-skype"><span>Skype</span></a></li>
-								<li><a href="#" class="icon brands fa-soundcloud"><span>Soundcloud</span></a></li>
-								<li><a href="#" class="icon brands fa-youtube"><span>YouTube</span></a></li>
-								<li><a href="#" class="icon brands fa-blogger"><span>Blogger</span></a></li>
-								<li><a href="#" class="icon brands fa-flickr"><span>Flickr</span></a></li>
-								<li><a href="#" class="icon brands fa-vimeo"><span>Vimeo</span></a></li>
-								-->
-							</ul>
-							<hr />
-						</div>
-					</div>
-					<footer>
-						<ul id="copyright">
-							<li>&copy; Emerson Ferreira. Todos os direitos reservados.</li>
+				<article class="cargo">
+					<p class="cargo__quando"><b>fev de 2024</b> a dez de 2024</p>
+					<div>
+						<h3 class="cargo__nome">Engenheiro de Dados Júnior</h3>
+						<p class="cargo__onde">CAIXA · Brasília, DF · Híbrido</p>
+						<ul class="cargo__lista">
+							<li>Desenvolvimento e otimização de pipelines em PySpark no Databricks.</li>
+							<li>Tratamento e transformação de dados financeiros, com foco em padronização e qualidade para uso analítico.</li>
+							<li>Apoio na estruturação do fluxo em camadas bronze, silver e gold com Delta Lake.</li>
+							<li>Consultas SQL para análise, validação e preparação dos dados.</li>
 						</ul>
-					</footer>
+					</div>
+				</article>
+
+				<article class="cargo">
+					<p class="cargo__quando"><b>ago de 2012</b> a jan de 2024</p>
+					<div>
+						<h3 class="cargo__nome">Operação bancária</h3>
+						<p class="cargo__onde">CAIXA · Assistente de Varejo, Caixa Bancário e Técnico Bancário</p>
+						<ul class="cargo__lista">
+							<li>Atendimento de carteira PJ, da baixa à alta renda: abertura de contas, crédito pessoal e consignado imobiliário, consórcio, seguros e previdência.</li>
+							<li>Cobrança de clientes inadimplentes, revisão e liberação de contratos, controle de prevenção a fraude e inadimplência.</li>
+							<li>É o repertório de crédito e risco que sustenta as decisões de modelagem nos projetos abaixo.</li>
+						</ul>
+					</div>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<!-- ================= Projetos ================= -->
+	<section class="secao" id="projetos">
+		<div class="envelope">
+			<div class="secao__cabeca">
+				<p class="rotulo">Projetos em destaque</p>
+				<h2 class="secao__titulo">Quatro projetos, quatro competências diferentes</h2>
+				<p>
+					Cada um está aqui por um motivo técnico distinto: modelagem dimensional, publicação em
+					produção, validação honesta de resultado e entrega para quem decide.
+				</p>
+			</div>
+
+			<div class="projetos">
+
+				<!-- Projeto: dbt Northwind -->
+				<article class="projeto">
+					<div class="projeto__topo">
+						<span class="projeto__tipo">Modelagem dimensional</span>
+						<h3 class="projeto__nome">
+							<a href="https://github.com/oemeferreira/dbt-northwind-snowflake">Northwind · dbt sobre Snowflake</a>
+						</h3>
+					</div>
+
+					<p class="projeto__resumo">
+						Transforma a base ERP Northwind em um modelo dimensional no Snowflake.
+						O que ele demonstra não é "sei usar dbt", e sim <strong>decisão de modelagem
+						justificada</strong>: onde cada regra vive, qual o grão da fato, o que vira medida e
+						o que vira atributo.
+					</p>
+
+					<ol class="linhagem">
+						<li class="linhagem__no"><b>raw</b><small>8 tabelas do ERP</small></li>
+						<li class="linhagem__no"><b>staging</b><small>8 views que só tipam e renomeiam</small></li>
+						<li class="linhagem__no"><b>intermediate</b><small>Define o grão</small></li>
+						<li class="linhagem__no"><b>marts</b><small>Fato + 5 dimensões</small></li>
+						<li class="linhagem__no linhagem__no--saida"><b>obt_vendas</b><small>Tabela única para BI, derivada do star</small></li>
+					</ol>
+
+					<dl class="meta">
+						<div class="meta__linha">
+							<dt class="meta__chave">Grão da fato</dt>
+							<dd class="meta__valor">Uma linha por par pedido/produto — item de pedido.</dd>
+						</div>
+						<div class="meta__linha">
+							<dt class="meta__chave">Testes</dt>
+							<dd class="meta__valor">68 declarados: 34 <code>not_null</code>, 18 <code>unique</code>, 8 <code>relationships</code> — toda FK da fato conferida contra sua dimensão.</dd>
+						</div>
+						<div class="meta__linha">
+							<dt class="meta__chave">Star + OBT</dt>
+							<dd class="meta__valor">A OBT é <em>derivada</em> do star, não substituta dele. A regra de negócio não é duplicada: fica em um lugar só.</dd>
+						</div>
+						<div class="meta__linha">
+							<dt class="meta__chave">Aditividade</dt>
+							<dd class="meta__valor">O frete é lançado no grão do pedido. Somá-lo no grão de item multiplicaria o valor pelo número de linhas, então é rateado — e o frete bruto não é exposto na fato, para ninguém somar por engano.</dd>
+						</div>
+						<div class="meta__linha">
+							<dt class="meta__chave">Dimensão de data</dt>
+							<dd class="meta__valor">Gerada com <code>date_spine</code>, servindo pedido, envio e entrega como <em>role-playing dimension</em>, com chave inteligente <code>YYYYMMDD</code>.</dd>
+						</div>
+						<div class="meta__linha">
+							<dt class="meta__chave">Stack</dt>
+							<dd class="meta__valor">dbt 1.12 · Snowflake · SQL</dd>
+						</div>
+					</dl>
+
+					<div class="acoes">
+						<a class="botao botao--forte" href="https://github.com/oemeferreira/dbt-northwind-snowflake">
+							Ver o repositório <svg aria-hidden="true"><use href="#i-externo"/></svg>
+						</a>
+					</div>
+				</article>
+
+				<!-- Projeto: Rossmann -->
+				<article class="projeto">
+					<div class="projeto__topo">
+						<span class="projeto__tipo">Modelo em produção</span>
+						<h3 class="projeto__nome">
+							<a href="https://github.com/oemeferreira/rossman-store">Rossmann · previsão de vendas servida por API</a>
+						</h3>
+						<span class="selo-ar">API no ar</span>
+					</div>
+
+					<p class="projeto__resumo">
+						Previsão de faturamento das próximas seis semanas por loja. O ponto do projeto é que
+						ele <strong>não para no notebook</strong>: o modelo virou API de inferência publicada,
+						e a resposta chega ao gerente por um bot no Telegram.
+					</p>
+
+					<ol class="linhagem">
+						<li class="linhagem__no"><b>dados</b><small>Histórico por loja</small></li>
+						<li class="linhagem__no"><b>pipeline</b><small>Limpeza, features e encoding</small></li>
+						<li class="linhagem__no"><b>XGBoost</b><small>Modelo serializado</small></li>
+						<li class="linhagem__no"><b>API Flask</b><small>Endpoint de predição</small></li>
+						<li class="linhagem__no linhagem__no--saida"><b>Telegram</b><small>O gerente manda o número da loja</small></li>
+					</ol>
+
+					<dl class="meta">
+						<div class="meta__linha">
+							<dt class="meta__chave">Resultado</dt>
+							<dd class="meta__valor">XGBoost Regressor após ajuste de hiperparâmetros: MAE 719,14 · MAPE 10,60% · RMSE 1.043,37.</dd>
+						</div>
+						<div class="meta__linha">
+							<dt class="meta__chave">Escolha do modelo</dt>
+							<dd class="meta__valor">Na validação cruzada a regressão linear ficou muito abaixo das árvores, o que indicou fenômeno não linear e justificou seguir com XGBoost.</dd>
+						</div>
+						<div class="meta__linha">
+							<dt class="meta__chave">Entrega</dt>
+							<dd class="meta__valor">Cenário pessimista e otimista por loja, derivados do erro médio absoluto — para quem vai comprometer orçamento, a faixa importa mais que o número isolado.</dd>
+						</div>
+						<div class="meta__linha">
+							<dt class="meta__chave">Separação</dt>
+							<dd class="meta__valor">O bot não carrega modelo: chama a API por HTTP. As duas peças escalam e são publicadas de forma independente.</dd>
+						</div>
+						<div class="meta__linha">
+							<dt class="meta__chave">Stack</dt>
+							<dd class="meta__valor">Python · XGBoost · Flask · Render · API do Telegram</dd>
+						</div>
+					</dl>
+
+					<div class="acoes">
+						<a class="botao botao--forte" href="https://github.com/oemeferreira/rossman-store">
+							Ver o repositório <svg aria-hidden="true"><use href="#i-externo"/></svg>
+						</a>
+					</div>
+					<p class="aviso">
+						A API está publicada e aceita <code>POST</code> em
+						<code>rossmann-model-gqbf.onrender.com/rossmann/predict</code> — não abre no navegador
+						porque não responde a <code>GET</code>. Ela roda em instância gratuita e hiberna quando
+						fica ociosa: a primeira chamada pode levar cerca de um minuto, as seguintes são
+						imediatas. O repositório traz o <code>curl</code> pronto.
+					</p>
+				</article>
+
+				<!-- Projeto: Inadimplencia -->
+				<article class="projeto">
+					<div class="projeto__topo">
+						<span class="projeto__tipo">Validação de resultado</span>
+						<h3 class="projeto__nome">
+							<a href="https://github.com/oemeferreira/previsao-inadimplencia">Alerta antecipado de crédito PJ · SCR do BACEN</a>
+						</h3>
+					</div>
+
+					<p class="projeto__resumo">
+						Meu primeiro projeto, reconstruído. A versão original reportava 86% de acurácia e AUC
+						0,94 — e estava errada. <strong>Encontrei o vazamento de alvo, medi quanto ele valia e
+						deixei a auditoria publicada</strong> em vez de apagar o erro.
+					</p>
+
+					<dl class="meta">
+						<div class="meta__linha">
+							<dt class="meta__chave">O erro encontrado</dt>
+							<dd class="meta__valor">A carteira inadimplida faz parte da própria definição do alvo. Usá-la para prever o mesmo mês é aritmética disfarçada de modelagem — valia 9 pontos de AUC.</dd>
+						</div>
+						<div class="meta__linha">
+							<dt class="meta__chave">Reformulação</dt>
+							<dd class="meta__valor">Alvo movido para <code>t+3</code>. As mesmas variáveis deixam de ser vazamento e passam a ser indicadores antecedentes.</dd>
+						</div>
+						<div class="meta__linha">
+							<dt class="meta__chave">Validação</dt>
+							<dd class="meta__valor">Teste <em>out-of-time</em> de mar a set/2023, com três meses de embargo entre as janelas. O modelo nunca viu 2023.</dd>
+						</div>
+						<div class="meta__linha">
+							<dt class="meta__chave">O número honesto</dt>
+							<dd class="meta__valor">Na carteira completa o modelo faz AUC 0,921 contra 0,918 da regra ingênua — praticamente empate, e está na tabela de propósito. No recorte que importa (43,2% da exposição, sem ativo problemático hoje) são 0,792 contra 0,500.</dd>
+						</div>
+						<div class="meta__linha">
+							<dt class="meta__chave">Stack</dt>
+							<dd class="meta__valor">Python · LightGBM · dados abertos do SCR/BACEN · CI no GitHub Actions</dd>
+						</div>
+					</dl>
+
+					<div class="acoes">
+						<a class="botao botao--forte" href="https://github.com/oemeferreira/previsao-inadimplencia">
+							Ver o repositório <svg aria-hidden="true"><use href="#i-externo"/></svg>
+						</a>
+					</div>
+				</article>
+
+				<!-- Projeto: Curry Company -->
+				<article class="projeto">
+					<div class="projeto__topo">
+						<span class="projeto__tipo">Entrega para quem decide</span>
+						<h3 class="projeto__nome">
+							<a href="https://github.com/oemeferreira/Curry-Company">Curry Company · painel operacional de entregas</a>
+						</h3>
+						<span class="selo-ar">Painel no ar</span>
+					</div>
+
+					<p class="projeto__resumo">
+						Painel de um marketplace de delivery. A decisão de projeto é o recorte:
+						<strong>o mesmo dado em três visões</strong> — empresa, restaurantes e entregadores —
+						cada uma com as métricas que aquele papel realmente usa para decidir.
+					</p>
+
+					<ol class="linhagem">
+						<li class="linhagem__no"><b>base operacional</b><small>Entregas de 11/02 a 06/04 de 2022</small></li>
+						<li class="linhagem__no"><b>três visões</b><small>Uma página por papel de negócio</small></li>
+						<li class="linhagem__no linhagem__no--saida"><b>Streamlit Cloud</b><small>Acesso por link, sem abrir notebook</small></li>
+					</ol>
+
+					<dl class="meta">
+						<div class="meta__linha">
+							<dt class="meta__chave">Cálculo geográfico</dt>
+							<dd class="meta__valor">Distância entre restaurante e entrega pela fórmula de Haversine sobre as coordenadas de origem e destino.</dd>
+						</div>
+						<div class="meta__linha">
+							<dt class="meta__chave">Leitura de negócio</dt>
+							<dd class="meta__valor">A sazonalidade dos pedidos é diária, com variação em torno de 10% entre dias consecutivos — a escala precisa ser planejada por dia, não por semana.</dd>
+						</div>
+						<div class="meta__linha">
+							<dt class="meta__chave">Autocrítica publicada</dt>
+							<dd class="meta__valor">O próprio README lista reduzir o número de métricas por tela como próximo passo: hoje há densidade demais para leitura rápida.</dd>
+						</div>
+						<div class="meta__linha">
+							<dt class="meta__chave">Stack</dt>
+							<dd class="meta__valor">Python · Pandas · Streamlit · Plotly · Folium · Haversine</dd>
+						</div>
+					</dl>
+
+					<div class="acoes">
+						<a class="botao botao--forte" href="https://github.com/oemeferreira/Curry-Company">
+							Ver o repositório <svg aria-hidden="true"><use href="#i-externo"/></svg>
+						</a>
+						<a class="botao" href="https://curry-company-project.streamlit.app/">
+							Abrir o painel <svg aria-hidden="true"><use href="#i-externo"/></svg>
+						</a>
+					</div>
+				</article>
+
+			</div>
+		</div>
+	</section>
+
+	<!-- ================= Outros projetos ================= -->
+	<section class="secao" id="outros">
+		<div class="envelope">
+			<div class="secao__cabeca">
+				<p class="rotulo">Outros projetos</p>
+				<h2 class="secao__titulo">Análise, estudo comparativo e painéis</h2>
+			</div>
+
+			<div class="compacta">
+				<div class="compacta__item">
+					<p class="compacta__nome">
+						<a href="https://github.com/oemeferreira/rangohub-project">Rango Hub · painel de marketplace de restaurantes</a>
+					</p>
+					<p class="compacta__lado">Painel no ar</p>
+					<p class="compacta__desc">
+						Visão geral, recorte por país e cidade e análise de tipos de culinária.
+						Publicado em <a href="https://rangoapp.streamlit.app/">rangoapp.streamlit.app</a>.
+					</p>
 				</div>
-			</article>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+				<div class="compacta__item">
+					<p class="compacta__nome">
+						<a href="https://github.com/oemeferreira/ensaio-machine-learning">Ensaio de algoritmos de Machine Learning</a>
+					</p>
+					<p class="compacta__lado">Estudo comparativo</p>
+					<p class="compacta__desc">
+						Classificação, regressão e clusterização medidas em treino, validação e teste.
+						A pergunta não é qual algoritmo é melhor, e sim quanto de desempenho se perde
+						para dados nunca vistos — Random Forest acerta 100% no treino e a Decision Tree
+						chega a R² negativo na validação.
+					</p>
+				</div>
+			</div>
 
-	</body>
+			<div class="secao__cabeca" style="margin-top: 3.5rem;">
+				<p class="rotulo">Formação Sigmoidal · notebooks</p>
+				<h2 class="secao__titulo">Seis análises publicadas</h2>
+			</div>
+
+			<div class="compacta">
+				<div class="compacta__item">
+					<p class="compacta__nome"><a href="https://github.com/oemeferreira/sigmoidal-projetos/blob/main/Analise-de-Dados-Pandas/Analisando_os_Dados_do_Airbnb.ipynb">Análise de dados do Airbnb em Lisboa</a></p>
+					<p class="compacta__lado">Pandas · Matplotlib · Seaborn</p>
+					<p class="compacta__desc">Preços, bairros mais procurados e estadia mínima exigida.</p>
+				</div>
+				<div class="compacta__item">
+					<p class="compacta__nome"><a href="https://github.com/oemeferreira/sigmoidal-projetos/blob/main/VIsualizacao%20de%20Dados/Panorama_do_COVID_19_no_Brasil.ipynb">Panorama da Covid-19 no Brasil</a></p>
+					<p class="compacta__lado">Pandas · NumPy · Seaborn</p>
+					<p class="compacta__desc">Propagação, casos e óbitos com dados públicos do Our World in Data.</p>
+				</div>
+				<div class="compacta__item">
+					<p class="compacta__nome"><a href="https://github.com/oemeferreira/sigmoidal-projetos/blob/main/Introducao-Machine-Learning/Deteccao_de_Fraude_em_Cartoes_de_Credito.ipynb">Detecção de fraude em cartão de crédito</a></p>
+					<p class="compacta__lado">Scikit-learn</p>
+					<p class="compacta__desc">Classificação sobre base fortemente desbalanceada.</p>
+				</div>
+				<div class="compacta__item">
+					<p class="compacta__nome"><a href="https://github.com/oemeferreira/sigmoidal-projetos/blob/main/Machine-Learning-Avancado/Churn_Prediction_para_empresa_Hyperconnect_Telecom.ipynb">Churn prediction para telecomunicações</a></p>
+					<p class="compacta__lado">CRISP-DM · Scikit-learn</p>
+					<p class="compacta__desc">Padrões de cancelamento e modelo preditivo para retenção.</p>
+				</div>
+				<div class="compacta__item">
+					<p class="compacta__nome"><a href="https://github.com/oemeferreira/sigmoidal-projetos/blob/main/AutoML-Regressao/Previsao_custo_seguro_vida_com_PyCaret.ipynb">Previsão de custo de seguro de vida</a></p>
+					<p class="compacta__lado">PyCaret · Regressão</p>
+					<p class="compacta__desc">Modelo de regressão sobre dados demográficos e de saúde.</p>
+				</div>
+				<div class="compacta__item">
+					<p class="compacta__nome"><a href="https://github.com/oemeferreira/sigmoidal-projetos/blob/main/AutoML-Classificacao/Classifica%C3%A7%C3%A3o_de_risco_gestacional_com_PyCaret.ipynb">Classificação de risco gestacional</a></p>
+					<p class="compacta__lado">PyCaret · Classificação</p>
+					<p class="compacta__desc">Classificação de saúde gestacional para prevenção de risco materno e infantil.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ================= Stack ================= -->
+	<section class="secao" id="stack">
+		<div class="envelope">
+			<div class="secao__cabeca">
+				<p class="rotulo">Stack</p>
+				<h2 class="secao__titulo">O que uso todo dia e o que usei em projeto</h2>
+				<p>
+					A separação é proposital. O primeiro bloco é o que sustento em entrevista técnica sem
+					consulta; o resto é ferramenta que apareceu em projeto e está documentada nos
+					repositórios acima.
+				</p>
+			</div>
+
+			<div class="stack">
+				<div class="stack__bloco stack__bloco--nucleo">
+					<h3>Núcleo</h3>
+					<p>Uso profissional, diário.</p>
+					<ul class="fichas" style="margin-top:0">
+						<li class="ficha">Python</li>
+						<li class="ficha">SQL</li>
+						<li class="ficha">PySpark</li>
+						<li class="ficha">Databricks</li>
+						<li class="ficha">Delta Lake</li>
+						<li class="ficha">Azure Data Lake</li>
+					</ul>
+				</div>
+
+				<div class="stack__bloco">
+					<h3>Modelagem e transformação</h3>
+					<p>Camadas, testes e modelagem dimensional.</p>
+					<ul class="fichas" style="margin-top:0">
+						<li class="ficha">dbt</li>
+						<li class="ficha">Snowflake</li>
+						<li class="ficha">Modelagem dimensional</li>
+						<li class="ficha">ETL / ELT</li>
+					</ul>
+				</div>
+
+				<div class="stack__bloco">
+					<h3>Engenharia e versionamento</h3>
+					<p>Como o código sai da minha máquina.</p>
+					<ul class="fichas" style="margin-top:0">
+						<li class="ficha">Git</li>
+						<li class="ficha">GitHub</li>
+						<li class="ficha">Azure DevOps</li>
+						<li class="ficha">GitHub Actions</li>
+						<li class="ficha">Flask</li>
+						<li class="ficha">Render</li>
+					</ul>
+				</div>
+
+				<div class="stack__bloco">
+					<h3>Análise e visualização</h3>
+					<p>Usado nos projetos publicados aqui.</p>
+					<ul class="fichas" style="margin-top:0">
+						<li class="ficha">Pandas</li>
+						<li class="ficha">NumPy</li>
+						<li class="ficha">Streamlit</li>
+						<li class="ficha">Plotly</li>
+						<li class="ficha">Scikit-learn</li>
+						<li class="ficha">LightGBM</li>
+						<li class="ficha">XGBoost</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ================= Formação ================= -->
+	<section class="secao" id="formacao">
+		<div class="envelope">
+			<div class="secao__cabeca">
+				<p class="rotulo">Formação</p>
+				<h2 class="secao__titulo">Formação e cursos</h2>
+			</div>
+
+			<div class="compacta">
+				<div class="compacta__item">
+					<p class="compacta__nome">Pós-graduação em Engenharia de Dados e Inteligência Artificial</p>
+					<p class="compacta__lado">2025 — 2026</p>
+					<p class="compacta__desc">Anhanguera</p>
+				</div>
+				<div class="compacta__item">
+					<p class="compacta__nome">Pós-graduação em Business Intelligence, Big Data e Analytics</p>
+					<p class="compacta__lado">2021 — 2022</p>
+					<p class="compacta__desc">Uniderp</p>
+				</div>
+				<div class="compacta__item">
+					<p class="compacta__nome">Formação em análise de dados</p>
+					<p class="compacta__lado">2023 — 2024</p>
+					<p class="compacta__desc">Comunidade DS — origem dos painéis Curry Company e Rango Hub.</p>
+				</div>
+				<div class="compacta__item">
+					<p class="compacta__nome">Data Science na Prática</p>
+					<p class="compacta__lado">2022 — 2023</p>
+					<p class="compacta__desc">Sigmoidal — origem dos seis notebooks listados acima.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+</main>
+
+<!-- ================= Contato ================= -->
+<section class="contato" id="contato">
+	<div class="envelope">
+		<p class="rotulo">Contato</p>
+		<h2 class="contato__nome">Aberto a conversar sobre engenharia de dados.</h2>
+		<div class="contato__links">
+			<a class="botao botao--forte" href="mailto:emersonfab06@gmail.com">emersonfab06@gmail.com</a>
+			<a class="botao" href="https://www.linkedin.com/in/oemeferreira/">
+				LinkedIn <svg aria-hidden="true"><use href="#i-externo"/></svg>
+			</a>
+			<a class="botao" href="https://github.com/oemeferreira">
+				GitHub <svg aria-hidden="true"><use href="#i-externo"/></svg>
+			</a>
+		</div>
+	</div>
+</section>
+
+<footer class="rodape">
+	<div class="envelope">
+		<p>© 2026 Emerson Ferreira</p>
+		<p>Página escrita à mão em HTML e CSS. <a href="https://github.com/oemeferreira/portfolio-projetos">Código aberto</a>.</p>
+	</div>
+</footer>
+
+<script>
+	(function () {
+		var raiz = document.documentElement;
+		var botao = document.getElementById('botao-tema');
+		var mediaEscuro = window.matchMedia('(prefers-color-scheme: dark)');
+
+		function estaEscuro() {
+			return raiz.dataset.tema ? raiz.dataset.tema === 'escuro' : mediaEscuro.matches;
+		}
+
+		function sincronizar() {
+			botao.setAttribute('aria-pressed', String(estaEscuro()));
+		}
+
+		botao.addEventListener('click', function () {
+			var proximo = estaEscuro() ? 'claro' : 'escuro';
+			raiz.dataset.tema = proximo;
+			try { localStorage.setItem('tema', proximo); } catch (e) {}
+			sincronizar();
+		});
+
+		mediaEscuro.addEventListener('change', sincronizar);
+		sincronizar();
+	})();
+</script>
+
+</body>
 </html>
